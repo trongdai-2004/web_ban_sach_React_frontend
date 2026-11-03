@@ -69,15 +69,18 @@ export async function getTop3NewestBooks(): Promise<resultInterface> {
 // http://localhost:8080/book/search/findByBookNameContaining?bookName=tam%20ly
 
 
-export async function searchBooks(searchKeywords: string): Promise<resultInterface> {
+export async function searchBooks(searchKeywords: string, categoryId: number): Promise<resultInterface> {
    
     let endpoint: string = `http://localhost:8080/book?sort=bookID,desc&size=8&page=0`; 
-    if(searchKeywords !== ''){
+    
+    if(searchKeywords !== '' && categoryId == 0){
        endpoint =`http://localhost:8080/book/search/findByBookNameContaining?sort=bookID,desc&size=8&page=0&bookName=${searchKeywords}`
+    }else if(searchKeywords === '' && categoryId > 0){
+       endpoint =`http://localhost:8080/book/search/findByListCategory_categoryID?sort=bookID,desc&size=8&page=0&categoryID=${categoryId}`
+    }else if(searchKeywords !== '' && categoryId > 0){
+      endpoint = `http://localhost:8080/book/search/findByBookNameContainingAndListCategory_categoryID?sort=bookID,desc&size=8&page=0&categoryID=${categoryId}&bookName=${searchKeywords}`
     }
-
     return getBook(endpoint);
-
 
 }
 

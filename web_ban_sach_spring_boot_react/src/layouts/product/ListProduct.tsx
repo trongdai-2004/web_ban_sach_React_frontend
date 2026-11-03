@@ -6,10 +6,11 @@ import { Pagination } from "../utils/Pagination";
 
 interface ListProductProps{
     searchKeywords: string;
+    categoryId: number; // optional property
 }
 
  
-function ListProduct({searchKeywords}:ListProductProps)  {
+function ListProduct({searchKeywords, categoryId}:ListProductProps)  {
 
     const [listBook, setListBook] = useState<BookModel[]>([]);
 
@@ -21,7 +22,7 @@ function ListProduct({searchKeywords}:ListProductProps)  {
     const [totalBook, setTotalBook] = useState(0);
 
     useEffect(() => {
-        if(searchKeywords ===' '){
+        if(searchKeywords === '' && categoryId===0){
         getAllBooks(pageNow - 1).then(
             result => {
                 setListBook(result.result);
@@ -36,7 +37,7 @@ function ListProduct({searchKeywords}:ListProductProps)  {
         );
     }else{
 
-        searchBooks(searchKeywords).then(
+        searchBooks(searchKeywords, categoryId).then(
             result => {
                 setListBook(result.result);
                 setTotalPage(result.totalPages);
@@ -51,7 +52,7 @@ function ListProduct({searchKeywords}:ListProductProps)  {
         
     }
 
-    }, [pageNow, searchKeywords] // chỉ gọi 1 lần 
+    }, [pageNow, searchKeywords, categoryId] // chỉ gọi 1 lần 
     )
 
 
