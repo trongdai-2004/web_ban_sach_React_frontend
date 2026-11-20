@@ -84,3 +84,47 @@ export async function searchBooks(searchKeywords: string, categoryId: number): P
 
 }
 
+
+export async function getBookById(bookId: number): Promise<BookModel | null> {
+
+    const endpoint= `http://localhost:8080/book/${bookId}`;
+
+
+    try{
+    // xác định endpoint
+    // gọi hàm request để truy vấn đến endpoint
+    const response = await fetch(endpoint);
+
+    if(!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const bookData = await response.json(); 
+
+    if(bookData) {
+        return {
+            book_id:bookData.bookID,
+            book_name:bookData.bookName,
+            price:bookData.price,
+            original_price:bookData.originalPrice,
+            description:bookData.Description,
+            quantity:bookData.quantity,
+            author:bookData.Author,
+            average_rating:bookData.averageRating,
+        }
+        
+    }else{
+        throw new Error(`Book with ID ${bookId} not found.`);
+    }
+
+   
+} catch (error) {
+
+    console.error('Error fetching book by ID:', error);
+    return null;
+}
+
+
+}
+
+//http://localhost:8080/book/1

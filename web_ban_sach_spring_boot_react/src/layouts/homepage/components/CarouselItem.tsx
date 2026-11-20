@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Book from "../../../models/Book";
+
 import BookModel from "../../../models/BookModel";
 import ImageModel from "../../../models/ImageModel";
 import { getAllImageOneBook, getOneImageOneBook } from "../../../api/ImageAPI";

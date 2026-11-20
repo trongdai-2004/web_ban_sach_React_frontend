@@ -7,6 +7,7 @@ import { getAllBooks } from './api/BookAPI';
 import ListProduct from './layouts/product/ListProduct';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import About from './layouts/about/About';
+import ProductDetails from './layouts/product/productDetails';
 
 function App() {
   const  [searchKeywords, setsearchKeywords] = useState('');
@@ -20,6 +21,8 @@ function App() {
             <Route path="/"  element = {<HomePage searchKeywords = {searchKeywords} />} />
             <Route path="/:categoryId"  element = {<HomePage searchKeywords = {searchKeywords} />} />
             <Route path="/about"  element = {<About />} />
+            
+            <Route path="/book/:bookId"  element = {<ProductDetails/>} />
         </Routes>
         <Footer />
       </BrowserRouter>

@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import Book from "../../../models/Book";
+
 import BookModel from "../../../models/BookModel";
 import ImageModel from "../../../models/ImageModel";
 import { getAllImageOneBook, getOneImageOneBook } from "../../../api/ImageAPI";
+import { Link } from "react-router-dom";
 
 interface BookPropsInterface {
     book: BookModel;
@@ -12,7 +13,7 @@ const BookProps: React.FC<BookPropsInterface> = (props) => {
 
 
     const bookID:number = props.book.book_id;
-     const [listImage, setListImage] = useState<ImageModel[]>([]);
+    const [listImage, setListImage] = useState<ImageModel[]>([]);
 
     const [LoadingData, setLoadingData] = useState(true);
 
@@ -65,19 +66,22 @@ const BookProps: React.FC<BookPropsInterface> = (props) => {
     return (
         <div className="col-md-3 mt-2">
             <div className="card">
+                <Link to = {`/book/${props.book.book_id}`} >
                  <img
                     src={imageData}
                     className="card-img-top"
                     alt={props.book.book_name}
                     style={{ height: '200px' }}
                 />
+                </Link>
                 
-
                 <div className="card-body">
-                    <h5 className="card-title">{props.book.book_name}</h5>
+                    <Link to = {`/book/${props.book.book_id}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                        <h5 className="card-title">{props.book.book_name}</h5>
+                    </Link>
 
-                    <p className="card-text">{props.book.description}</p>
-
+                        <p className="card-text">{props.book.description}</p>
+                    
                     <div className="price">
                         <span className="original-price">
                             <del>{props.book.original_price}</del>
