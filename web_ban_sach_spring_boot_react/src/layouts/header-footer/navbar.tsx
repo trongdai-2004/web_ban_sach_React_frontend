@@ -1,5 +1,8 @@
 import React, { ChangeEvent, useState } from "react";
+import { Search } from "react-bootstrap-icons";
+
 import { Link, NavLink } from "react-router-dom";
+
 interface NavbarProps {
     searchKeywords:string;
     setsearchKeywords:(keywords :string)=>void;
@@ -177,12 +180,16 @@ function Navbar({searchKeywords,setsearchKeywords}: NavbarProps) {
                             type="search"
                             placeholder="Tìm kiếm"
                             aria-label="Search" onChange={onSearchInputChange} value={temporaryKeyword}
+
                         />
                         <button
                             className="btn btn-outline-success"
                             type="button" onClick={handleSearch}
+                           
+                    
                         >
-                            Search
+                    
+                            <Search />
                         </button>
                     </div>
 

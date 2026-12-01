@@ -4,6 +4,8 @@ import BookModel from "../../../models/BookModel";
 import ImageModel from "../../../models/ImageModel";
 import { getAllReviewOneBook } from "../../../api/ReviewAPI";
 import ReviewModel from "../../../models/ReviewModel";
+import { Star, StarFill, Stars } from "react-bootstrap-icons";
+import renderRating from "../../utils/RatingStar";
 
 
 
@@ -41,7 +43,7 @@ const ReviewProduct: React.FC<ReviewProduct> = (props) => {
     )
 
 
-
+   
 
 
     if (LoadingData) {
@@ -75,7 +77,7 @@ const ReviewProduct: React.FC<ReviewProduct> = (props) => {
                     <div className = "row mt-2 mb-2">
 
                         <div className = "col-4 text-end">
-                            <p>{review.ratingScore}</p>
+                            <p>{renderRating(review.ratingScore?review.ratingScore:0)}</p>
                         </div>
                         <div className = "col-8">
                             <p>{review.Feedback}</p>

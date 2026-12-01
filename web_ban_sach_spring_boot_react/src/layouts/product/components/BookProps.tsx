@@ -4,6 +4,8 @@ import BookModel from "../../../models/BookModel";
 import ImageModel from "../../../models/ImageModel";
 import { getAllImageOneBook, getOneImageOneBook } from "../../../api/ImageAPI";
 import { Link } from "react-router-dom";
+import renderRating from "../../utils/RatingStar";
+import numberFormat from "../../utils/NumberFormat";
 
 interface BookPropsInterface {
     book: BookModel;
@@ -82,27 +84,28 @@ const BookProps: React.FC<BookPropsInterface> = (props) => {
 
                         <p className="card-text">{props.book.description}</p>
                     
-                    <div className="price">
-                        <span className="original-price">
-                            <del>{props.book.original_price}</del>
+                    <div className="price row">
+                        <span className="original-price col-6 text-end">
+                            <del>{numberFormat(props.book.original_price)}</del>
                         </span>
 
-                        <span className="discounted-price">
-                            <strong>{props.book.price}</strong>
+                        <span className="discounted-price col-6 text-end">
+                            <strong>{numberFormat(props.book.price)}</strong>
                         </span>
                     </div>
 
                     <div className="row mt-2" role="group">
                         <div className="col-6">
-                            <a
+                           {renderRating(props.book.average_rating?props.book.average_rating:0)}
+                        </div>
+
+                        <div className="col-6 text-end">
+                             <a
                                 href="#"
-                                className="btn btn-secondary btn-block"
+                                className="btn btn-secondary btn-block me-2"
                             >
                                 <i className="fas fa-heart"></i>
                             </a>
-                        </div>
-
-                        <div className="col-6">
                             <button className="btn btn-danger btn-block">
                                 <i className="fas fa-shopping-cart"></i>
                             </button>

@@ -6,6 +6,8 @@ import BookModel from "../../models/BookModel";
 import imageProduct from "./components/ImageProduct";
 import ImageProduct from "./components/ImageProduct";
 import ReviewProduct from "./components/ReviewProduct";
+import renderRating from "../utils/RatingStar";
+import numberFormat from "../utils/NumberFormat";
 
 
 const ProductDetails: React.FC = () => {
@@ -92,11 +94,11 @@ const ProductDetails: React.FC = () => {
                                 {book.book_name}
                             </h1>
                             <h4>
-                                {book.average_rating}
+                                {renderRating(book.average_rating?book.average_rating:0)}
 
                             </h4>
                              <h4>
-                                {book.price} VNĐ
+                                {numberFormat(book.price)} VNĐ
 
                             </h4>
                             <h5>
