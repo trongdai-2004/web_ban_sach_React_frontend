@@ -34,6 +34,43 @@ const ProductDetails: React.FC = () => {
 
     const [error, setError] = useState(null);
 
+    const [quantity, setQuantity] = useState(1);
+
+
+    const increaseQuantity = () => {
+
+        const inventorQuantity = (book && book.quantity ? book.quantity : 0);
+
+        if (quantity < inventorQuantity) {
+            setQuantity(quantity + 1);
+        }
+    }
+
+    const reduceQuantity = () => {
+        if (quantity > 1) {
+            setQuantity(quantity - 1);
+        }
+    }
+
+
+      const handleByNow = () => {
+       
+    }
+      const handleAddCart = () => {
+        
+    }
+
+
+
+
+    const handleQuantityChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const quantityNew = parseInt(event.target.value);
+        const inventoryQuantity = (book && book.quantity ? book.quantity : 0);
+
+        if (!isNaN(quantityNew) && quantityNew >= 1 && quantityNew <= inventoryQuantity) {
+            setQuantity(quantityNew);
+        }
+    }
 
 
     useEffect(() => {
@@ -80,33 +117,71 @@ const ProductDetails: React.FC = () => {
 
     // console.log(listImage[0]);
     return (
-        <div className = "container">
+        <div className="container">
 
             <div className="row mt-4 mb-4" >
                 <div className="col-4">
-                    <ImageProduct bookId = {bookIdNumber}/>
+                    <ImageProduct bookId={bookIdNumber} />
                 </div>
 
                 <div className="col-8">
-                    <div className = "row">
+                    <div className="row">
                         <div className="col-8">
                             <h1>
                                 {book.book_name}
                             </h1>
                             <h4>
-                                {renderRating(book.average_rating?book.average_rating:0)}
+                                {renderRating(book.average_rating ? book.average_rating : 0)}
 
                             </h4>
-                             <h4>
+                            <h4>
                                 {numberFormat(book.price)} VNĐ
 
                             </h4>
                             <h5>
-                            {book.description}
-                                </h5>
+                                {book.description}
+                            </h5>
                         </div>
                         <div className="col-4">
-                            Phần Đặt hàng
+                            <div>
+                                <div className="mt-2">số lượng</div>
+                                <div className="d-flex align-items-center">
+                                    <button className="btn btn-outline-secondary me-2" onClick={reduceQuantity}>-</button>
+                                    <input
+                                        className="form-control text-center"
+                                        type="number"
+                                        value={quantity}
+                                        min={1}
+                                        onChange={handleQuantityChange}
+
+                                    />
+                                    <button className="btn btn-outline-secondary ms-2" onClick={increaseQuantity}>+</button>
+
+
+
+
+                                </div>
+
+                                {
+                                    book.price && (
+                                        <div className="mt-2 text-center" >
+                                            số tiền tạm tính <br />
+
+                                            <h4>{numberFormat(quantity * book.price)}  VND</h4>
+                                        </div>
+
+                                    )
+                                }
+
+                                   <button className="btn btn-outline-secondary mt-2 w-100" onClick = {handleByNow}>
+                                    Mua ngay
+                                </button>
+
+                                <button className="btn btn-danger mt-2 w-100" onClick = {handleAddCart}>
+                                    Thêm vào giỏ hàng
+                                </button>
+                     
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -114,7 +189,7 @@ const ProductDetails: React.FC = () => {
             </div>
 
             <div className="row mt-4 mb-4" >
-                <ReviewProduct bookId = {bookIdNumber}/>
+                <ReviewProduct bookId={bookIdNumber} />
 
             </div>
         </div>
