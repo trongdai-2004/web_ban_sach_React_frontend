@@ -8,6 +8,7 @@ import ListProduct from './layouts/product/ListProduct';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import About from './layouts/about/About';
 import ProductDetails from './layouts/product/productDetails';
+import RegisterUser from './layouts/User/RegisterUser';
 
 function App() {
   const  [searchKeywords, setsearchKeywords] = useState('');
@@ -23,6 +24,10 @@ function App() {
             <Route path="/about"  element = {<About />} />
             
             <Route path="/book/:bookId"  element = {<ProductDetails/>} />
+
+            <Route path="/register"  element = {<RegisterUser />} />
+
+            
         </Routes>
         <Footer />
       </BrowserRouter>
