@@ -4,12 +4,12 @@ function RegisterUser() {
 
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
-    const [lastname, setLastname] = useState("");
+    const [lastName, setLastName] = useState("");
     const [firstname, setFirstname] = useState("");
     const [phoneNumber, setPhoneNumber] = useState("");
     const [password, setPassword] = useState("");
     const [resetPassword, setResetPassword] = useState("");
-    const [gender, setGender] = useState(1);
+    const [gender, setGender] = useState("M");
 
     // các biến báo lỗi 
 
@@ -18,11 +18,58 @@ function RegisterUser() {
 
     const [errorPassword, setErrorPassword] = useState("");
     const [errorResetPassword, setErrorResetPassword] = useState("");
+    const [message, setMessage] = useState("");
 
 
     // xử lý thông tin 
     const handleSubmit = async (e: React.FormEvent) => {
+        setErrorUserName("");
+        setErrorEmail("");
+        setErrorPassword("");
+        setErrorResetPassword("");
 
+        // tránh click liên tục
+        e.preventDefault();
+
+        //kiểm tra điều kiện và gián kết quả vào biến
+        const isUserNameExists = !await checkUserName(username);
+        const isEmailExists = !await checkEmail(email);
+        const isPasswordInvalid = !await checkPassword(password);
+        const isResetPasswordInvalid = !checkResetPassword(resetPassword);
+
+
+        if (isUserNameExists && isEmailExists && isPasswordInvalid && isResetPasswordInvalid) {
+            try {
+                const url = 'http://localhost:8080/account/register';
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+
+                    },
+                    body: JSON.stringify({
+                        userName: username,
+                        email: email,
+                        lastName: lastName,
+                        firstName: firstname,
+                        phoneNumber: phoneNumber,
+                        password: password,
+                        gender: gender
+                    })
+                }
+                );
+
+                if (response.ok) {
+                    setMessage("Đăng ký thành công");
+                } else {
+                    setMessage("Đăng ký thất bại");
+                }
+            } catch (error) {
+                setMessage("Đăng ký thất bại");
+            }
+
+        }
     }
 
 
@@ -224,6 +271,73 @@ function RegisterUser() {
 
                         <div style={{ color: 'red' }}> {errorResetPassword}</div>
                     </div>
+
+
+                    <div className="mb-3">
+                        <label htmlFor="lastName" className="form-label">Họ và tên đệm</label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            className="form-control"
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
+
+                        />
+
+
+                    </div>
+
+
+                    <div className="mb-3">
+                        <label htmlFor="firstName" className="form-label">Tên</label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            className="form-control"
+                            value={firstname}
+                            onChange={(e) => setFirstname(e.target.value)}
+
+                        />
+
+
+                    </div>
+
+
+                    <div className="mb-3">
+                        <label htmlFor="phoneNumber" className="form-label">Số điện thoại</label>
+                        <input
+                            type="text"
+                            id="phoneNumber"
+                            className="form-control"
+                            value={phoneNumber}
+                            onChange={(e) => setPhoneNumber(e.target.value)}
+
+                        />
+
+
+                    </div>
+
+
+                    <div className="mb-3">
+                        <label htmlFor="gender" className="form-label">Giới tính</label>
+                        <input
+                            type="text"
+                            id="gender"
+                            className="form-control"
+                            value={gender}
+                            onChange={(e) => setGender(e.target.value)}
+
+                        />
+
+
+                    </div>
+
+                    <div className="text-center">
+                        <button type="submit" className="btn btn-primary">Đăng Ký</button>
+                        <div style={{ color: 'green' }}> {message}</div>
+
+                    </div>
+
 
 
 
