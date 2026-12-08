@@ -9,6 +9,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import About from './layouts/about/About';
 import ProductDetails from './layouts/product/productDetails';
 import RegisterUser from './layouts/User/RegisterUser';
+import AccountActivation from './layouts/User/AccountActivation';
 
 function App() {
   const  [searchKeywords, setsearchKeywords] = useState('');
@@ -26,6 +27,8 @@ function App() {
             <Route path="/book/:bookId"  element = {<ProductDetails/>} />
 
             <Route path="/register"  element = {<RegisterUser />} />
+
+            <Route path = "/activate/:email/:activationCode" element = {<AccountActivation />} />
 
             
         </Routes>

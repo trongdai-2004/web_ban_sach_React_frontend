@@ -55,7 +55,9 @@ function RegisterUser() {
                         firstName: firstname,
                         phoneNumber: phoneNumber,
                         password: password,
-                        gender: gender
+                        gender: gender,
+                        activated:0,
+                        activationCode: ""
                     })
                 }
                 );
