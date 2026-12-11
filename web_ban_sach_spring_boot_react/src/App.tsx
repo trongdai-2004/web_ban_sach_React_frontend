@@ -10,6 +10,8 @@ import About from './layouts/about/About';
 import ProductDetails from './layouts/product/productDetails';
 import RegisterUser from './layouts/User/RegisterUser';
 import AccountActivation from './layouts/User/AccountActivation';
+import Login from './layouts/User/Login';
+import Test from './layouts/User/Test';
 
 function App() {
   const  [searchKeywords, setsearchKeywords] = useState('');
@@ -29,6 +31,11 @@ function App() {
             <Route path="/register"  element = {<RegisterUser />} />
 
             <Route path = "/activate/:email/:activationCode" element = {<AccountActivation />} />
+
+            <Route path="/login"  element = {<Login />} />
+            
+            <Route path="/test"  element = {<Test />} />
+
 
             
         </Routes>
